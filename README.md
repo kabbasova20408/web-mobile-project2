@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# WM1 Project 2 Backend
 
 Local REST API for ADA University's Web & Mobile I course. Run a separate instance for your team and select CampusShare, SkillSwap, or FoodRescue.
@@ -50,3 +51,4 @@ console.log(result.data, result.pagination);
 For writes send JSON with `Content-Type: application/json`. Use Swagger for request fields. Prices are integer qəpik. Divide by 100 to display AZN. Follow pagination.hasNextPage until all pages are fetched when computing statistics and matching. Keep local plans scoped to the selected user and scenario.
 
 Run `npm test` for HTTP and unit tests. See the [scenario walkthroughs](docs/scenarios.md), [implementation decisions](docs/implementation-decisions.md), [extension guide](EXTENDING.md) and [instructor guide](docs/instructor.md).
+
