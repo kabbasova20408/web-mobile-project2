@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
+import { Loading, ErrorMessage, Empty } from "./States";
 
 export default function UserSelector() {
     const {
@@ -8,19 +9,20 @@ export default function UserSelector() {
         selectedUserId,
         setSelectedUserId,
         loading,
-        error
+        error,
+        reload
       } = useContext(UserContext);
 
   if (loading) {
-    return <p>Loading users...</p>;
+    return <Loading label="Loading users..." />;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <ErrorMessage error={error} onRetry={reload} />;
   }
 
   if (users.length === 0) {
-    return <p>No users available.</p>;
+    return <Empty title="No users available." />;
   }
 
   return (

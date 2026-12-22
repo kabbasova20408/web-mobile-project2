@@ -1,39 +1,17 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext } from "react";
 import { getUsers } from "../api/users";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useAsync } from "../hooks/useAsync";
 
 export const UserContext = createContext(null);
 
 export function UserProvider({ children }) {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+    const { data, loading, error, reload } = useAsync(getUsers, []);
 
-  const [selectedUserId, setSelectedUserId] = useState(
-    () => localStorage.getItem("selectedUserId") || ""
-  );
+    const users = data ?? [];
 
-  useEffect(() => {
-    async function loadUsers() {
-      try {
-        const data = await getUsers();
-        setUsers(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadUsers();
-  }, []);
-
-  useEffect(() => {
-    if (selectedUserId) {
-      localStorage.setItem("selectedUserId", selectedUserId);
-    } else {
-      localStorage.removeItem("selectedUserId");
-    }
-  }, [selectedUserId]);
+  const [selectedUserId, setSelectedUserId] =
+  useLocalStorage("selectedUserId", "");
 
   const selectedUser = users.find(
     (user) => user.id === selectedUserId
@@ -47,7 +25,8 @@ export function UserProvider({ children }) {
         selectedUserId,
         setSelectedUserId,
         loading,
-        error
+        error,
+        reload
       }}
     >
       {children}
