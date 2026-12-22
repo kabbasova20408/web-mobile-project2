@@ -1,30 +1,15 @@
-import { useEffect, useState } from "react";
-import { getUsers } from "../api/users";
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 export default function UserSelector() {
-  const [users, setUsers] = useState([]);
-  const [selectedUserId, setSelectedUserId] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    async function loadUsers() {
-      try {
-        const data = await getUsers();
-        setUsers(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadUsers();
-  }, []);
-
-  const selectedUser = users.find(
-    (user) => user.id === selectedUserId
-  );
+    const {
+        users,
+        selectedUser,
+        selectedUserId,
+        setSelectedUserId,
+        loading,
+        error
+      } = useContext(UserContext);
 
   if (loading) {
     return <p>Loading users...</p>;
