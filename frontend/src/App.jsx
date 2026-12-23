@@ -1,9 +1,31 @@
+import { useContext } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import UserSelector from './components/UserSelector';
+import { UserContext } from './context/UserContext';
+import ListingDetails from './features/listingDetails/ListingDetails';
+
+function ListingDetailsRoute() {
+  const { selectedUser } = useContext(UserContext);
+
+  return <ListingDetails selectedUser={selectedUser} />;
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<h1>Discover (TODO)</h1>} />
-    </Routes>
+    <>
+      <UserSelector />
+
+      <Routes>
+        <Route
+          path="/"
+          element={<h1>Discover (TODO)</h1>}
+        />
+
+        <Route
+          path="/listings/:listingId"
+          element={<ListingDetailsRoute />}
+        />
+      </Routes>
+    </>
   );
 }
