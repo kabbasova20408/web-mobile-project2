@@ -1,0 +1,26 @@
+.ld-page { display: grid; gap: 1.5rem; }
+.ld-page h1, .ld-page h2 { margin: 0 0 .75rem; }
+.ld-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: start; }
+.ld-gallery { min-width: 0; }
+.ld-gallery > img, .ld-image-fallback { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-sizing: border-box; }
+.ld-image-fallback { display: grid; place-items: center; color: var(--muted); }
+.ld-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.ld-thumbs button[aria-pressed="true"] { border: 2px solid var(--accent); }
+.ld-thumbs img { width: 60px; height: 48px; object-fit: contain; }
+.ld-panel { border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+.ld-price { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.ld-price strong, .ld-rating strong { font-size: 1.6rem; color: var(--good); }
+.ld-price s { color: var(--muted); }
+.ld-discount { color: var(--good); border: 1px solid currentColor; padding: .2rem .5rem; border-radius: 5px; }
+.ld-facts { display: grid; grid-template-columns: 1fr 1.5fr; gap: .65rem; }
+.ld-facts dt { color: var(--muted); }
+.ld-facts dd { margin: 0; overflow-wrap: anywhere; }
+.ld-reserve { width: 100%; padding: .8rem; background: var(--good); color: var(--bg); font-weight: 700; border: 0; }
+.ld-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ld-windows, .ld-reviews { padding: 0; list-style: none; }
+.ld-windows li, .ld-reviews li { border-top: 1px solid var(--line); padding: .85rem 0; }
+.ld-windows li { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.ld-reviews time { color: var(--muted); margin-left: .75rem; }
+.ld-distribution > div { display: grid; grid-template-columns: 4.5rem 1fr 2rem; gap: .5rem; align-items: center; max-width: 440px; }
+.ld-distribution meter { width: 100%; }
+@media (max-width: 700px) { .ld-grid { grid-template-columns: 1fr; } .ld-panel { padding: 1rem; } }
