@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import UserSelector from './components/UserSelector';
 import { UserContext } from './context/UserContext';
 import ListingDetails from './features/listingDetails/ListingDetails';
+import DiscoveryPage from './pages/DiscoveryPage.jsx';
 
 function ListingDetailsRoute() {
   const { selectedUser } = useContext(UserContext);
@@ -18,7 +19,7 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<h1>Discover (TODO)</h1>}
+          element={<DiscoveryPage />}
         />
 
         <Route
