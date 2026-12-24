@@ -1,6 +1,8 @@
 import { useContext } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import UserSelector from './components/UserSelector';
+import MyProfile from './pages/MyProfile';
+import PublicProfile from './pages/PublicProfile';
 import { UserContext } from './context/UserContext';
 import ListingDetails from './features/listingDetails/ListingDetails';
 
@@ -24,6 +26,16 @@ export default function App() {
         <Route
           path="/listings/:listingId"
           element={<ListingDetailsRoute />}
+        />
+
+        <Route
+          path="/profile"
+          element={<MyProfile />}
+        />
+
+        <Route
+          path="/users/:userId"
+          element={<PublicProfile />}
         />
       </Routes>
     </>
