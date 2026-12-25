@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
 import { Loading, ErrorMessage, Empty } from "./States";
+import { Link } from "react-router-dom";
 
 export default function UserSelector() {
     const {
@@ -48,8 +49,23 @@ export default function UserSelector() {
           <h3>{selectedUser.name}</h3>
           <p>Roles: {selectedUser.roles.join(", ")}</p>
           <p>Location: {selectedUser.location}</p>
+          <Link to="/profile">My Profile</Link>
         </div>
       )}
+
+      <details>
+        <summary>Public Profiles</summary>
+
+        <ul>
+          {users.map((user) => (
+            <li key={user.id}>
+              <Link to={`/users/${user.id}`}>
+                {user.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
