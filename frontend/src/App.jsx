@@ -5,6 +5,7 @@ import MyProfile from './pages/MyProfile';
 import PublicProfile from './pages/PublicProfile';
 import { UserContext } from './context/UserContext';
 import ListingDetails from './features/listingDetails/ListingDetails';
+import DiscoveryPage from './pages/DiscoveryPage.jsx';
 
 function ListingDetailsRoute() {
   const { selectedUser } = useContext(UserContext);
@@ -20,7 +21,7 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<h1>Discover (TODO)</h1>}
+          element={<DiscoveryPage />}
         />
 
         <Route
