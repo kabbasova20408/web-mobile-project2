@@ -31,7 +31,7 @@ export default function DiscoveryPage() {
     if (!('page' in changes)) next.delete('page');
     setParams(next);
   };
-  useEffect(() => { if (debouncedText !== p('q')) patch({ q: debouncedText.trim() }); }, [debouncedText]); // eslint-disable-line
+  useEffect(() => { if (debouncedText !== p('q')) patch({ q: debouncedText.trim() }); }, [debouncedText]); 
 
   const priceError = (p('min') && !isMoneyInput(p('min'))) || (p('max') && !isMoneyInput(p('max'))) ||
     (p('min') && p('max') && isMoneyInput(p('min')) && isMoneyInput(p('max')) && toQepik(p('min')) > toQepik(p('max')))
@@ -42,7 +42,7 @@ export default function DiscoveryPage() {
     search: p('q'), categoryId: p('cat'), dietaryTag: p('diet'), minDiscount: p('disc'), pickupDate: p('date'),
     available: p('avail'), sort: sort.sort, order: sort.order, page: p('page') || 1, limit: 12,
     ...(priceError ? {} : { minPrice: p('min') ? toQepik(p('min')) : '', maxPrice: p('max') ? toQepik(p('max')) : '' }),
-  }), [params, priceError]); // eslint-disable-line
+  }), [params, priceError]); 
 
   const { data, loading, error, reload } = useAsync(() => getListings(query), [JSON.stringify(query)]);
   const reset = () => { setText(''); setParams({}); };
