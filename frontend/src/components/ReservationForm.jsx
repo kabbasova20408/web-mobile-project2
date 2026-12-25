@@ -1,23 +1,79 @@
 import { useState } from "react";
 import { money } from "../utils/format";
+import { checkAvailability, createReservation } from "../api/reservations";
 
 export default function ReservationForm({
   listing,
-  onCancel
+  availabilityId,
+  userId,
+  onCancel,
 }) {
   const [quantity, setQuantity] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [reservation, setReservation] = useState(null);
 
   const available = listing.availableQuantity;
 
   const isValid =
-    Number.isInteger(quantity) &&
-    quantity >= 1 &&
-    quantity <= available;
+    Number.isInteger(quantity) && quantity >= 1 && quantity <= available;
 
   const totalPrice = listing.price * quantity;
 
-  const savings =
-    (listing.attributes.originalPrice - listing.price) * quantity;
+  const savings = (listing.attributes.originalPrice - listing.price) * quantity;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (!isValid || submitting || reservation) {
+      return;
+    }
+
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const result = await checkAvailability(
+        listing.id,
+        availabilityId,
+        quantity
+      );
+
+      if (!result.available) {
+        setError("Requested quantity is unavailable.");
+        return;
+      }
+
+      const created = await createReservation(
+        userId,
+        listing.id,
+        availabilityId,
+        quantity
+      );
+
+      setReservation(created);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (reservation) {
+    return (
+      <section>
+        <h2>Reservation submitted successfully!</h2>
+        <p>Food: {listing.title}</p>
+        <p>Quantity: {reservation.quantity}</p>
+        <p>Total price: {money(reservation.totalPrice)}</p>
+        <p>Status: {reservation.status}</p>
+
+        <button type="button" onClick={onCancel}>
+          Back to listing
+        </button>
+      </section>
+    );
+  }
 
   if (listing.expired) {
     return <p>This listing has expired.</p>;
@@ -28,7 +84,7 @@ export default function ReservationForm({
   }
 
   return (
-    <section>
+    <form onSubmit={handleSubmit}>
       <h2>Reserve Food</h2>
 
       <h3>{listing.title}</h3>
@@ -45,9 +101,10 @@ export default function ReservationForm({
         min="1"
         max={available}
         value={quantity}
-        onChange={(e) => setQuantity(
-          e.target.value === "" ? "" : Number(e.target.value)
-        )}
+        disabled={submitting}
+        onChange={(e) =>
+          setQuantity(e.target.value === "" ? "" : Number(e.target.value))
+        }
       />
 
       {!isValid && (
@@ -65,9 +122,15 @@ export default function ReservationForm({
         </div>
       )}
 
-      <button type="button" onClick={onCancel}>
+      {error && <p role="alert">{error}</p>}
+
+      <button type="submit" disabled={!isValid || submitting}>
+        {submitting ? "Submitting..." : "Confirm Reservation"}
+      </button>
+
+      <button type="button" onClick={onCancel} disabled={submitting}>
         Cancel
       </button>
-    </section>
+    </form>
   );
 }
