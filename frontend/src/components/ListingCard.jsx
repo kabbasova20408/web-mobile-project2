@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../features/listingDetails/api.js';
 import { discountPct, listingState, money } from '../utils/format.js';
+import FavouriteButton from './FavouriteButton.jsx';
 import StatusBadge from './StatusBadge.jsx';
 
 export default function ListingCard({ listing, categoryName, onRemove }) {
@@ -23,6 +24,7 @@ export default function ListingCard({ listing, categoryName, onRemove }) {
         <p className="muted small">📍 {a.pickupLocation}</p>
         <p className="tags">{a.dietaryTags.map((t) => <span key={t} className="tag">{t}</span>)}</p>
         <div className="row between">
+          <FavouriteButton listingId={listing.id} />
           {onRemove && <button onClick={onRemove}>Remove</button>}
         </div>
       </div>
