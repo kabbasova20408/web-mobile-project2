@@ -61,3 +61,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .filters input, .filters select, .filters fieldset { width: 100%; box-sizing: border-box; }
 .filters .row input { flex: 1; min-width: 0; }
 .filters fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0; }
+
+.main-nav { display: flex; gap: 1rem; padding: 0.75rem 1rem; }
+.fav.on { color: #c2185b; border-color: #c2185b; }
