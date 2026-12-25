@@ -61,7 +61,11 @@ function DetailsContent({ data, selectedUser, onRequest, reload }) {
   const discount = discountPct(a.originalPrice, listing.price);
   const begin = () => {
     // M06 owns the reservation configuration and POST; M03 only passes intent.
-    onRequest({ listingId: listing.id, availabilityId: eligibility.availabilityId });
+    onRequest({ 
+      listing,
+      listingId: listing.id, 
+      availabilityId: eligibility.availabilityId 
+    });
   };
 
   return <main className="ld-page">
