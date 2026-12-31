@@ -7,6 +7,8 @@ import PublicProfile from './pages/PublicProfile';
 import { UserContext } from './context/UserContext';
 import ListingDetails from './features/listingDetails/ListingDetails';
 import FavouritesPage from './pages/FavouritesPage.jsx';
+import ProviderListings from './pages/ProviderListings.jsx';
+import ListingEditor from './pages/ListingEditor.jsx';
 import DiscoveryPage from './pages/DiscoveryPage.jsx';
 
 function ListingDetailsRoute() {
@@ -50,6 +52,7 @@ export default function App() {
       <nav className="main-nav" aria-label="Main">
         <Link to="/">Discover</Link>
         <Link to="/favourites">Favourites</Link>
+        <Link to="/provider">My listings</Link>
         <Link to="/profile">My profile</Link>
       </nav>
 
@@ -57,6 +60,9 @@ export default function App() {
         <Route path="/" element={<DiscoveryPage />} />
         <Route path="/listings/:listingId" element={<ListingDetailsRoute />} />
         <Route path="/favourites" element={<FavouritesPage />} />
+        <Route path="/provider" element={<ProviderListings />} />
+        <Route path="/provider/new" element={<ListingEditor />} />
+        <Route path="/provider/:listingId" element={<ListingEditor />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/users/:userId" element={<PublicProfile />} />
       </Routes>
