@@ -1,11 +1,12 @@
 import { useContext, useState } from 'react';
-import { Routes, Route, useParams } from 'react-router-dom';
+import { Routes, Route, Link, useParams } from 'react-router-dom';
 import ReservationForm from './components/ReservationForm';
 import UserSelector from './components/UserSelector';
 import MyProfile from './pages/MyProfile';
 import PublicProfile from './pages/PublicProfile';
 import { UserContext } from './context/UserContext';
 import ListingDetails from './features/listingDetails/ListingDetails';
+import FavouritesPage from './pages/FavouritesPage.jsx';
 import DiscoveryPage from './pages/DiscoveryPage.jsx';
 
 function ListingDetailsRoute() {
@@ -46,27 +47,18 @@ export default function App() {
   return (
     <>
       <UserSelector />
+      <nav className="main-nav" aria-label="Main">
+        <Link to="/">Discover</Link>
+        <Link to="/favourites">Favourites</Link>
+        <Link to="/profile">My profile</Link>
+      </nav>
 
       <Routes>
-        <Route
-          path="/"
-          element={<DiscoveryPage />}
-        />
-
-        <Route
-          path="/listings/:listingId"
-          element={<ListingDetailsRoute />}
-        />
-
-        <Route
-          path="/profile"
-          element={<MyProfile />}
-        />
-
-        <Route
-          path="/users/:userId"
-          element={<PublicProfile />}
-        />
+        <Route path="/" element={<DiscoveryPage />} />
+        <Route path="/listings/:listingId" element={<ListingDetailsRoute />} />
+        <Route path="/favourites" element={<FavouritesPage />} />
+        <Route path="/profile" element={<MyProfile />} />
+        <Route path="/users/:userId" element={<PublicProfile />} />
       </Routes>
     </>
   );

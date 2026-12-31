@@ -5,6 +5,7 @@ import { Loading, ErrorMessage, Empty } from '../../components/States.jsx';
 import { money, discountPct, fmtDateTime } from '../../utils/format.js';
 import { assetUrl, loadListingDetails } from './api.js';
 import { ratingSummary, requestEligibility } from './model.js';
+import FavouriteButton from '../../components/FavouriteButton.jsx';
 import './listingDetails.css';
 
 function ListingImage({ src, title }) {
@@ -60,7 +61,6 @@ function DetailsContent({ data, selectedUser, onRequest, reload }) {
   const rating = ratingSummary(reviews);
   const discount = discountPct(a.originalPrice, listing.price);
   const begin = () => {
-    // M06 owns the reservation configuration and POST; M03 only passes intent.
     onRequest({ 
       listing,
       listingId: listing.id, 
@@ -79,6 +79,7 @@ function DetailsContent({ data, selectedUser, onRequest, reload }) {
         <div className="ld-price"><strong>{money(listing.price)}</strong>
           {a.originalPrice > listing.price && <><s>{money(a.originalPrice)}</s><span className="ld-discount">{discount}% off</span></>}
         </div>
+        <FavouriteButton listingId={listing.id} />
         <p>{listing.description}</p>
         <dl className="ld-facts">
           <dt>Listing status</dt><dd>{listing.status}</dd>
@@ -117,8 +118,6 @@ function ListingDetailsForId({ listingId, selectedUser, onRequest }) {
   return data ? <DetailsContent data={data} selectedUser={selectedUser} onRequest={onRequest} reload={reload} /> : null;
 }
 
-// A changing route ID remounts the async view, preventing stale listing display.
-// The parent provides the current account from the team's UserContext.
 export default function ListingDetails({ selectedUser, onRequest }) {
   const { listingId } = useParams();
   if (!listingId) return <main className="ld-page"><Empty title="Listing not found." /><Link to="/">Back to discovery</Link></main>;
