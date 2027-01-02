@@ -1,0 +1,12 @@
+.dashboard-header { flex-wrap: wrap; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.dashboard-stats strong { display: block; margin-top: .45rem; font-size: 1.5rem; }
+.dashboard section { margin-bottom: 1.5rem; }
+.transaction-list { display: grid; gap: .75rem; }
+.transaction-card h3 { margin: 0; font-size: 1.05rem; }
+.transaction-card p { margin: .5rem 0; }
+.history-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.history-filters label { display: grid; gap: .25rem; min-width: 0; }
+.history-filters input, .history-filters select { min-width: 0; width: 100%; box-sizing: border-box; }
+.transaction-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+.main-nav { flex-wrap: wrap; }
