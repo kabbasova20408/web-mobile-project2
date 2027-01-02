@@ -127,9 +127,10 @@ export default function ReservationForm({
         max={available}
         value={quantity}
         disabled={submitting}
-        onChange={(e) =>
-          setQuantity(e.target.value === "" ? "" : Number(e.target.value))
-        }
+        onChange={(e) => {
+          setQuantity(e.target.value === "" ? "" : Number(e.target.value));
+          setError("");
+        }}
       />
 
       {!isValid && (

@@ -31,6 +31,17 @@ function Details({ userId, id }) {
       reload();
     } catch (e) {
       setMessage(errorText(e));
+
+      if (
+        e.code === 'INSUFFICIENT_CAPACITY' ||
+        e.code === 'AVAILABILITY_EXPIRED' ||
+        e.code === 'AVAILABILITY_INACTIVE' ||
+        e.code === 'LISTING_INACTIVE' ||
+        e.code === 'SCHEDULE_CONFLICT' ||
+        e.code === 'INVALID_STATUS_TRANSITION'
+      ) {
+        reload();
+      }
     } finally { setBusy(false); }
   }
 
@@ -51,11 +62,12 @@ function Details({ userId, id }) {
         <p>Business: <Link to={'/users/' + t.providerId}>{t.providerId}</Link></p>
         <p><Link to={'/listings/' + t.listingId}>Open listing{t.status === 'completed' && roleOf(t, userId) === 'consumer' ? ' / write or edit review' : ''}</Link></p>
       </section>
+      {message && <p role="alert" className="error">{message}</p>}
+
       {transactionActions(t, userId).length > 0 && <section>
         <h2>Available actions</h2>
         <label>Reason (required for cancelling uncollected food)<textarea value={reason} onChange={e => setReason(e.target.value)} maxLength={2000} disabled={busy} /></label>
         <div className="transaction-actions">{transactionActions(t, userId).map(action => <button type="button" key={action.status} onClick={() => act(action)} disabled={busy || (action.reasonRequired && !reason.trim())}>{action.label}</button>)}</div>
-        {message && <p role="alert" className="error">{message}</p>}
       </section>}
       <section><h2>Status history</h2><ol>{t.statusHistory.map((entry, index) => <li key={index}><StatusBadge status={entry.status} /> {fmtDateTime(entry.changedAt)} · {entry.changedBy}{entry.reason && ' — ' + entry.reason}</li>)}</ol></section>
     </>}
