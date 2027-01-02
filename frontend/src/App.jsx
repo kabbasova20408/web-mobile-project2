@@ -10,6 +10,8 @@ import FavouritesPage from './pages/FavouritesPage.jsx';
 import ProviderListings from './pages/ProviderListings.jsx';
 import ListingEditor from './pages/ListingEditor.jsx';
 import DiscoveryPage from './pages/DiscoveryPage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import TransactionDetails from './pages/TransactionDetails.jsx';
 
 function ListingDetailsRoute() {
   const { selectedUser } = useContext(UserContext);
@@ -54,6 +56,7 @@ export default function App() {
         <Link to="/favourites">Favourites</Link>
         <Link to="/provider">My listings</Link>
         <Link to="/profile">My profile</Link>
+        <Link to="/dashboard">Dashboard</Link>
       </nav>
 
       <Routes>
@@ -64,6 +67,8 @@ export default function App() {
         <Route path="/provider/new" element={<ListingEditor />} />
         <Route path="/provider/:listingId" element={<ListingEditor />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/transactions/:transactionId" element={<TransactionDetails />} />
         <Route path="/users/:userId" element={<PublicProfile />} />
       </Routes>
     </>
