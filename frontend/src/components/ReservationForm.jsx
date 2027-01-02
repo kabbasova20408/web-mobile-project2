@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { money } from "../utils/format";
 import { checkAvailability, createReservation } from "../api/reservations";
 
@@ -67,6 +68,7 @@ export default function ReservationForm({
         <p>Quantity: {reservation.quantity}</p>
         <p>Total price: {money(reservation.totalPrice)}</p>
         <p>Status: {reservation.status}</p>
+        <p><Link to={`/transactions/${reservation.id}`}>View reservation details</Link> · <Link to="/dashboard">Dashboard</Link></p>
 
         <button type="button" onClick={onCancel}>
           Back to listing
