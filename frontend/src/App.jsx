@@ -11,6 +11,7 @@ import ProviderListings from './pages/ProviderListings.jsx';
 import ListingEditor from './pages/ListingEditor.jsx';
 import DiscoveryPage from './pages/DiscoveryPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import PlannerPage from './pages/PlannerPage.jsx';
 import TransactionDetails from './pages/TransactionDetails.jsx';
 
 function ListingDetailsRoute() {
@@ -57,6 +58,7 @@ export default function App() {
         <Link to="/provider">My listings</Link>
         <Link to="/profile">My profile</Link>
         <Link to="/dashboard">Dashboard</Link>
+        <Link to="/planner">Pickup planner</Link>
       </nav>
 
       <Routes>
@@ -67,6 +69,7 @@ export default function App() {
         <Route path="/provider/new" element={<ListingEditor />} />
         <Route path="/provider/:listingId" element={<ListingEditor />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/planner" element={<PlannerPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/transactions/:transactionId" element={<TransactionDetails />} />
         <Route path="/users/:userId" element={<PublicProfile />} />
