@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { money } from "../utils/format";
+import { money, reasonText, errorText } from "../utils/format";
 import { checkAvailability, createReservation } from "../api/reservations";
 
 export default function ReservationForm({
@@ -14,7 +14,7 @@ export default function ReservationForm({
   const [error, setError] = useState("");
   const [reservation, setReservation] = useState(null);
 
-  const available = listing.availableQuantity;
+  const [available, setAvailable] = useState(listing.availableQuantity);
 
   const isValid =
     Number.isInteger(quantity) && quantity >= 1 && quantity <= available;
@@ -41,7 +41,15 @@ export default function ReservationForm({
       );
 
       if (!result.available) {
-        setError("Requested quantity is unavailable.");
+        if (result.reason === "INSUFFICIENT_CAPACITY") {
+          setAvailable(result.availableQuantity);
+
+          setError(
+            `You requested ${quantity} packages, but only ${result.availableQuantity} are available.`
+          );
+        } else {
+          setError(reasonText(result.reason));
+        }
         return;
       }
 
@@ -54,7 +62,14 @@ export default function ReservationForm({
 
       setReservation(created);
     } catch (err) {
-      setError(err.message);
+      if (
+        err.code === "INSUFFICIENT_CAPACITY" &&
+        err.details?.availableQuantity !== undefined
+      ) {
+        setAvailable(err.details.availableQuantity);
+      }
+
+      setError(errorText(err));
     } finally {
       setSubmitting(false);
     }
@@ -82,7 +97,15 @@ export default function ReservationForm({
   }
 
   if (available === 0) {
-    return <p>This listing is sold out.</p>;
+    return (
+      <section>
+        <p role="alert">This listing is sold out.</p>
+
+        <button type="button" onClick={onCancel}>
+          Back to listing
+        </button>
+      </section>
+    );
   }
 
   return (
@@ -104,9 +127,10 @@ export default function ReservationForm({
         max={available}
         value={quantity}
         disabled={submitting}
-        onChange={(e) =>
-          setQuantity(e.target.value === "" ? "" : Number(e.target.value))
-        }
+        onChange={(e) => {
+          setQuantity(e.target.value === "" ? "" : Number(e.target.value));
+          setError("");
+        }}
       />
 
       {!isValid && (
