@@ -58,14 +58,23 @@ function DetailsContent({ data, selectedUser, onRequest, reload }) {
   const { listing, provider, availability, reviews } = data;
   const a = listing.attributes ?? {};
   const eligibility = requestEligibility(listing, availability, selectedUser);
-  const discontinued = listing.status !== 'active' || listing.expired;
+  const discontinued = listing.status !== 'active' || listing.expired || (listing.requestable === false && listing.availableQuantity > 0);
   const rating = ratingSummary(reviews);
   const discount = discountPct(a.originalPrice, listing.price);
   const begin = () => {
+    const selectedWindow = availability.find(
+      (period) => period.id === eligibility.availabilityId
+    );
+
+    if (!selectedWindow) return;
+
     onRequest({ 
-      listing,
-      listingId: listing.id, 
-      availabilityId: eligibility.availabilityId 
+      listing: {
+      ...listing,
+      availableQuantity: selectedWindow.availableQuantity
+    },
+    listingId: listing.id,
+    availabilityId: eligibility.availabilityId
     });
   };
 
