@@ -6,6 +6,7 @@ import { money, discountPct, fmtDateTime } from '../../utils/format.js';
 import { assetUrl, loadListingDetails } from './api.js';
 import { ratingSummary, requestEligibility } from './model.js';
 import FavouriteButton from '../../components/FavouriteButton.jsx';
+import ReviewActions from '../../components/ReviewActions.jsx';
 import './listingDetails.css';
 
 function ListingImage({ src, title }) {
@@ -105,6 +106,16 @@ function DetailsContent({ data, selectedUser, onRequest, reload }) {
       </ul>}
     </section>
     <ReviewList reviews={reviews} />
+
+    {selectedUser?.roles.includes('consumer') && (
+      <ReviewActions
+        key={`${selectedUser.id}:${listing.id}`}
+        userId={selectedUser.id}
+        listingId={listing.id}
+        reviews={reviews}
+        onSuccess={reload}
+      />
+    )}
   </main>;
 }
 
