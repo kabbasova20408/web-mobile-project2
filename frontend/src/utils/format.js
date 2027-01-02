@@ -35,6 +35,7 @@ export function listingState(l) {
   if (l.status === 'inactive') return { key: 'inactive', label: 'Inactive', ok: false };
   if (l.expired) return { key: 'expired', label: 'Expired', ok: false };
   if (l.availableQuantity <= 0) return { key: 'soldout', label: 'Sold out', ok: false };
+  if (l.requestable === false) return { key: 'unavailable', label: 'Unavailable', ok: false };
   return { key: 'available', label: `${l.availableQuantity} left`, ok: true };
 }
 
